@@ -1,0 +1,370 @@
+{
+  "name": "AI SaaS Support Automation",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "f5dfb4ba-9960-4c5b-9c62-6ce1f93a671a",
+      "name": "When clicking Execute Workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "56506b4c-e8e7-401d-ad84-ea2d0a7bb70a",
+              "name": "customer_name",
+              "value": "Rahul Sharma",
+              "type": "string"
+            },
+            {
+              "id": "6bd51977-2d14-4a04-a517-5aaa0703fdae",
+              "name": "customer_email",
+              "value": "customer@example.com",
+              "type": "string"
+            },
+            {
+              "id": "ba5b90f8-48d8-408b-a416-373177ace51a",
+              "name": "subject",
+              "value": "Unable to access my SaaS account",
+              "type": "string"
+            },
+            {
+              "id": "a79a0dc9-41a1-4374-8750-7b436a7f152e",
+              "name": "message",
+              "value": "I cannot log in to my account after resetting my password. Please help.",
+              "type": "string"
+            },
+            {
+              "id": "dab7ae7c-f2c2-4bea-a93e-eb4697a67864",
+              "name": "category",
+              "value": "Login Issue",
+              "type": "string"
+            },
+            {
+              "id": "54d4b689-3695-4808-969f-7923381b6470",
+              "name": "priority",
+              "value": "High",
+              "type": "string"
+            },
+            {
+              "id": "ac52a845-655c-4618-9440-c70fb1dd4cff",
+              "name": "status",
+              "value": "Open",
+              "type": "string"
+            },
+            {
+              "id": "8cc924a1-90c0-4b30-a332-75839cc27730",
+              "name": "received_at",
+              "value": "={{$now.toISO()}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "32e82e58-a621-445e-b208-7fa1433ebbfc",
+      "name": "Prepare Support Ticket",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ab348c50-a0e5-4f46-bbce-465dcf8a7341",
+              "leftValue": "={{$json.priority}}",
+              "rightValue": "High",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "3d9e478d-27ef-4718-af34-e247567eae4b",
+      "name": "Check High Priority",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        464,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "content": "Connect this node to your Google Sheets account. Create columns: Customer Name, Email, Subject, Message, Category, Priority, Status, Received At. Map the fields from Prepare Support Ticket.",
+        "height": 156,
+        "width": 300,
+        "color": 4
+      },
+      "id": "f4963731-5876-4f1b-9882-737ee0c4582b",
+      "name": "Google Sheets Setup Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        368,
+        464
+      ]
+    },
+    {
+      "parameters": {
+        "content": "Connect a Gmail node here to notify your support team about High priority tickets. Set the recipient to your support-team email and include customer, subject, message and priority.",
+        "height": 156,
+        "width": 320,
+        "color": 4
+      },
+      "id": "c883e861-ee29-4bfd-8fd0-29fa8e2f6281",
+      "name": "Urgent Email Setup Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        720,
+        448
+      ]
+    },
+    {
+      "parameters": {
+        "content": "For a real intake flow, replace the Manual Trigger + Prepare Support Ticket sample with a Form Trigger or Webhook. This demo uses sample data so it can be tested immediately.",
+        "height": 148,
+        "width": 340,
+        "color": 4
+      },
+      "id": "28c3114b-b37a-42fd-9e1d-ea8428cab02c",
+      "name": "How to Use",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        464
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1aChMU5qOSTDFMRumt0OxsZElCNyiFVggK-RzRuAyl-o",
+          "mode": "list",
+          "cachedResultName": "aditya rokade ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aChMU5qOSTDFMRumt0OxsZElCNyiFVggK-RzRuAyl-o/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1737129709,
+          "mode": "list",
+          "cachedResultName": "Sheet14",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aChMU5qOSTDFMRumt0OxsZElCNyiFVggK-RzRuAyl-o/edit#gid=1737129709"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "customer_name",
+              "displayName": "customer_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "customer_email",
+              "displayName": "customer_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "subject",
+              "displayName": "subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "priority",
+              "displayName": "priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "received_at",
+              "displayName": "received_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        688,
+        160
+      ],
+      "id": "0da1c2e9-014e-4fc9-8cac-7a681dee64cb",
+      "name": "SaaS Support Tickets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "h3VMSJPDkBltzff2",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "adityarokade2004@gmail.com",
+        "subject": "High Priority SaaS Support Ticket",
+        "emailType": "text",
+        "message": "=New High Priority Support Ticket!  Customer: {{$json.customer_name}} Email: {{$json.customer_email}} Subject: {{$json.subject}} Message: {{$json.message}} Category: {{$json.category}} Priority: {{$json.priority}} Status: {{$json.status}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        912,
+        160
+      ],
+      "id": "1a7cb79a-4953-449f-b161-8274e4ee6adc",
+      "name": "Send Support Ticket Notification",
+      "webhookId": "39452180-12b3-4458-a875-890ece257b13",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "WEO7xnBf5SZ6NsP2",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking Execute Workflow": {
+      "main": [
+        [
+          {
+            "node": "Prepare Support Ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Support Ticket": {
+      "main": [
+        [
+          {
+            "node": "Check High Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check High Priority": {
+      "main": [
+        [
+          {
+            "node": "SaaS Support Tickets",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "SaaS Support Tickets": {
+      "main": [
+        [
+          {
+            "node": "Send Support Ticket Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6994b7cd-1022-43db-834e-7384226ba196",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4894509123381504cfa6bb2028bcdde77c64aab6beb19aca5728ca6e916582c9"
+  },
+  "nodeGroups": [],
+  "id": "4qlihA1XlcHrfDkE",
+  "tags": []
+}
